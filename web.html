@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gbzin</title>
+
+<style>
+:root{
+  --accent:#ff4655;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  color:white;
+  overflow-x:hidden;
+  background:black;
+}
+
+/* INTRO CALAVERA */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:9999;
+  animation:introFade 2.0s forwards;
+}
+
+#intro img{
+  width:2000px;
+  animation:skullZoom 2.5s ease forwards;
+  filter:drop-shadow(0 0 1px #ff0000);
+}
+
+@keyframes skullZoom{
+  0%{
+    transform:scale(0.7);
+    opacity:0;
+  }
+  30%{
+    opacity:1;
+  }
+  70%{
+    transform:scale(1.1);
+  }
+  100%{
+    transform:scale(1);
+  }
+}
+
+@keyframes introFade{
+  0%{opacity:1;}
+  85%{opacity:1;}
+  100%{opacity:0; visibility:hidden;}
+}
+
+/* FONDO PARALLAX */
+.parallax{
+  position:fixed;
+  inset:0;
+  background-image:url("https://wallpapers.com/images/hd/valorant-dark-4k-0v2l5v6r9m6e3k8f.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  filter:brightness(0.35);
+  z-index:-2;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.85));
+  z-index:-1;
+}
+
+/* CONTENEDOR */
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  background:rgba(15,18,22,0.75);
+  backdrop-filter:blur(10px);
+  padding:35px;
+  border-radius:20px;
+  width:330px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.8);
+  border:1px solid rgba(255,255,255,0.05);
+
+  transform:translateY(40px);
+  opacity:0;
+  transition:all 0.2s ease;
+}
+
+.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+/* GIF PERFIL */
+.profile-gif{
+  width:180px;
+  height:180px;
+  border-radius:40%;
+  object-fit:cover;
+  margin-bottom:12px;
+  border:3px solid var(--accent);
+  box-shadow:0 0 40px var(--accent);
+
+  opacity:0;
+  transform:scale(0.9);
+  transition:all 0.6s ease 0.3s;
+}
+
+.show .profile-gif{
+  opacity:1;
+  transform:scale(1);
+}
+
+h1{
+  font-size:28px;
+  letter-spacing:2px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:all 0.6s ease 0.4s;
+}
+
+.show h1{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.subtitle{
+  font-size:14px;
+  margin-top:6px;
+  color:#ccc;
+  opacity:0;
+  transform:translateY(10px);
+  transition:all 0.6s ease 0.5s;
+}
+
+.show .subtitle{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* LINKS */
+.links{
+  margin-top:30px;
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+  align-items:center;
+}
+
+.icon{
+  width:90px;
+  transition:0.5s ease;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(15px);
+}
+
+.show .icon:nth-child(1){opacity:1; transform:translateY(0); transition-delay:0.1s;}
+.show .icon:nth-child(2){opacity:1; transform:translateY(0); transition-delay:0.1s;}
+.show .icon:nth-child(3){opacity:1; transform:translateY(0); transition-delay:0.1s;}
+.show .icon:nth-child(4){opacity:1; transform:translateY(0); transition-delay:0.1s;}
+
+.icon:hover{
+  transform:scale(0.3);
+  filter:drop-shadow(0 0 15px var(--accent));
+}
+
+/* VISITAS */
+.visits{
+  margin-top:25px;
+  font-size:14px;
+  background:rgba(255,255,255,0.05);
+  padding:8px 15px;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <img src="https://i.pinimg.com/originals/b4/f1/8c/b4f18c5a8f82c0fa09cf04ae0a3612ee.gif">
+  
+  <audio id="introSound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f3c6e4f54.mp3?filename=dark-ambience-110624.mp3" type="audio/mpeg">
+  </audio>
+</div>
+<div class="parallax"></div>
+<div class="overlay"></div>
+
+<div class="container">
+  <div class="card" id="card">
+
+    <img src="https://i.pinimg.com/originals/ca/c2/d9/cac2d95bdaebc14c64e030cd30ede782.gif"
+         class="profile-gif">
+
+    <h1>gbzin</h1>
+    <div class="subtitle">Jugador amateur de Valorant</div>
+
+    <div class="links">
+
+      <a href="https://tracker.gg/valorant/profile/riot/TE%20AMO%20DAY%23day" target="_blank">
+        <img class="icon" src="https://imgs.search.brave.com/McXe46yIUUN-oU86Tw9Gxywe71n-_boJm7NLU7VJBSs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wbGF5/LWxoLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9DWmlkbGdLNkFm/azVrUkdQSGNPVVlD/aW5mOHdUSzFIMUEy/QnBrZEVrRzBoUkpM/SE1xS2had2tyOHRU/N0NHa3U2OGc9dzI0/MC1oNDgwLXJ3">
+      </a>
+
+      <a href="https://www.instagram.com/thiago_acosta099" target="_blank">
+        <img class="icon" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+      </a>
+
+      <a href="https://www.twitch.tv/gbzinvvv" target="_blank">
+        <img class="icon" src="https://cdn.worldvectorlogo.com/logos/twitch-logo-2019.svg">
+      </a>
+
+      <a href="https://discord.gg/z3gJN7SM" target="_blank">
+        <img class="icon" src="https://cdn.worldvectorlogo.com/logos/discord-6.svg">
+      </a>
+
+      <a href="https://www.kick.com/gbz01" target="_blank">
+        <img class="icon" src="https://imgs.search.brave.com/xuwj4tB7bCkQEBOgQTAWVJ-x-sFn3nR4Wo8Akj9QTag/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjQv/MDEvS2ljay1Mb2dv/LTUwMHgyODEucG5n">
+        </a>
+
+    </div>
+
+    <div class="visits" id="visits">Visitas: 0</div>
+
+  </div>
+</div>
+
+<script>
+/* Sonido intro */
+window.addEventListener("load", () => {
+  const sound = document.getElementById("introSound");
+  sound.volume = 0.6; 
+  sound.play().catch(() => {});
+});
+/* Activar animación después de intro */
+setTimeout(() => {
+  document.getElementById("card").classList.add("show");
+}, 1900);
+  
+/* Contador de visitas */
+let visitas = localStorage.getItem("gbzin_visitas") || 0;
+visitas++;
+localStorage.setItem("gbzin_visitas", visitas);
+document.getElementById("visits").innerText = "Visitas: " + visitas;
+</script>
+
+</body>
+</html>
